@@ -286,7 +286,7 @@
   }
   .video-frame .v-placeholder{
     position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .3s ease;
-    background:linear-gradient(rgba(7,7,7,.2),rgba(7,7,7,.2)),url(cover.jpg) center/cover no-repeat,#170606;
+    background:linear-gradient(rgba(7,7,7,.2),rgba(7,7,7,.2)),#170606;
   }
   .video-frame.shown .v-placeholder{opacity:0}
   /* Play bosilgandan birinchi kadr chiqquncha: muqova turadi + aylanuvchi indikator (qora ekran o'rniga) */
@@ -464,8 +464,8 @@
     if (!frame || !holder) return;
 
     // ⬇️ SHU YERGA O'Z VIDEONGIZNI QO'YING (Kinescope):
-    const VIDEO_URL = 'https://kinescope.io/embed/mZhM1u75pR7HcdbqVZri9W';
-    const HLS_URL   = 'https://kinescope.io/mZhM1u75pR7HcdbqVZri9W/master.m3u8';  // iPhone uchun
+    const VIDEO_URL = '';   // masalan: 'https://kinescope.io/embed/XXXXXXXX'
+    const HLS_URL   = '';  // iPhone uchun
     const MP4_URL   = '';   // Kinescope o'rniga oddiy mp4 (masalan Cloudflare R2): 'https://video.sayt.uz/video.mp4'
     const CTA_URL   = 'https://tripwire-sayt.vercel.app/';  // tugma havolasi
     const REVEAL_AT = 1613; // tugma chiqadigan soniya (26:53)
