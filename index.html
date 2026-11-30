@@ -165,9 +165,11 @@
   .video-frame:not(.started) .v-play{top:55%;left:78.5%}
   /* video boshlanguncha YouTube sarlavhasi (tepada) va "YouTube'da ko'rish" (pastda) bosilmasin */
   .video-frame .v-guard{position:absolute;left:0;right:0;z-index:2;pointer-events:auto}
-  .video-frame .v-guard.top{top:0;height:64px}
+  .video-frame .v-guard.top{top:0;height:68px}
   .video-frame .v-guard.bot{bottom:0;height:56px}
   .video-frame.started .v-guard{display:none}
+  /* ko'rinmas YouTube pleyeri suriladi: uning markazdagi tugmasi bizning play tugma tagiga tushadi */
+  .video-frame:not(.started) iframe{transform:translate(28.5%,5%)}
   @media(max-width:640px){ .video-frame:not(.started) .v-play{width:52px;height:52px} .video-frame:not(.started) .v-play svg{width:21px;height:21px} .video-frame .v-cta{display:none} }
   @media(max-width:640px){ .video-frame .v-cta{bottom:10px;padding:6px 13px;gap:6px} .video-frame .v-cta b{font-size:12.5px} .video-frame .v-cta small{font-size:11px} .video-frame .v-cta small::before{margin-right:6px} }
   @media (prefers-reduced-motion:reduce){ .video-frame.nudge:not(.started) .v-play{animation:none} }
