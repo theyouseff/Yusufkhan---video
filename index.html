@@ -168,6 +168,16 @@
   .video-frame .v-guard.top{top:0;height:68px}
   .video-frame .v-guard.bot{bottom:0;height:56px}
   .video-frame.started .v-guard{display:none}
+  /* YouTube rejimi: video boshlangach YouTube'ning o'z tugmalari (to'liq ekran, pauza, o'tkazish) ishlaydi */
+  .video-frame.yt.started .v-tap,
+  .video-frame.yt.started .v-bar,
+  .video-frame.yt.started .v-full,
+  .video-frame.yt.started .v-play,
+  .video-frame.yt.started .v-hint{display:none}
+  /* video sarlavhasi va YouTube logotipi bosilib, YouTube'ga o'tib ketmasin */
+  .video-frame.yt.started .v-guard.title{display:block;top:0;left:0;right:auto;width:60%;height:56px}
+  .video-frame .v-guard.title,.video-frame .v-guard.logo{display:none}
+  @media (hover:none){ .video-frame.yt.started .v-guard.logo{display:block;left:0;right:0;bottom:0;height:21%} }
   /* ko'rinmas YouTube pleyeri suriladi: uning markazdagi tugmasi bizning play tugma tagiga tushadi */
   .video-frame:not(.started) iframe{transform:translate(28.5%,5%)}
   @media(max-width:640px){ .video-frame:not(.started) .v-play{width:52px;height:52px} .video-frame:not(.started) .v-play svg{width:21px;height:21px} .video-frame .v-cta{display:none} }
@@ -347,6 +357,8 @@
         <div class="v-spin" aria-hidden="true"></div>
         <div class="v-guard top"></div>
         <div class="v-guard bot"></div>
+        <div class="v-guard title"></div>
+        <div class="v-guard logo"></div>
         <div class="v-tap" id="vTap"></div>
         <div class="v-hint" id="vHint" aria-hidden="true">
           <div class="tap"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.37.37.88.58 1.41.58h6.67c.98 0 1.81-.7 1.97-1.67l.76-4.54c.03-.08.04-.16.04-.23 0-.67-.37-1.25-.9-1.55z"/></svg></div>
@@ -527,6 +539,7 @@
     if (!VIDEO_URL && !MP4_URL && !YT_ID) {
       // video hali qo'yilmagan — faqat joy (placeholder) ko'rinadi
     } else if (YT_ID) {
+      frame.classList.add('yt');   // YouTube'ning o'z tugmalari ishlatiladi (iPhone'da to'liq ekran shu orqali)
       // YouTube pleyeri (IFrame API) — boshqaruv paneli yashirilgan, o'zimizning progress bar ishlaydi
       let ytTimer = null;
       window.onYouTubeIframeAPIReady = function () {
@@ -534,7 +547,7 @@
           videoId: YT_ID,
           width: '100%', height: '100%',
           host: 'https://www.youtube-nocookie.com',
-          playerVars: { controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, enablejsapi: 1, origin: location.origin },
+          playerVars: { controls: 1, fs: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, enablejsapi: 1, origin: location.origin },
           events: {
             onReady: () => { duration = p.getDuration() || duration; },
             onStateChange: e => {
