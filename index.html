@@ -386,7 +386,7 @@
   }, { threshold: 0.12 });
   reveals.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.09 + 's'; io.observe(el); });
   // Zaxira: agar kuzatuvchi ishlamasa, 700 ms dan keyin baribir ko'rsatiladi
-  // (yashirin #qualify blokidagilar bundan mustasno — ular video 26:53 da ochiladi)
+  // (yashirin #qualify blokidagilar bundan mustasno — ular video 53:12 da ochiladi)
   setTimeout(() => reveals.forEach(el => { if (!el.closest('#qualify')) el.classList.add('in'); }), 700);
 
   // Ogohlantirish matnini bitta qatorda box ichiga sig'dirish
@@ -455,7 +455,7 @@
   Track.send({});
 
   // Video: Kinescope pleyeri (IFrame API) — boshqaruv paneli yo'q, faqat ingichka progress bar.
-  // Progress barni bosib/sudrab istalgan joyga o'tkazish mumkin. 26:53 da yoki tugagach "qualify" (CTA tugma) ochiladi.
+  // Progress barni bosib/sudrab istalgan joyga o'tkazish mumkin. 53:12 da yoki tugagach "qualify" (CTA tugma) ochiladi.
   (function () {
     const frame = document.getElementById('videoFrame');
     const holder = document.getElementById('kPlayer');
@@ -470,7 +470,7 @@
     const YOUTUBE_URL = 'https://youtu.be/MT0lN2b878k';   // YouTube video (bo'sh qoldirilsa Kinescope/mp4 ishlatiladi)
     const YT_ID = (YOUTUBE_URL.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1] || '';
     const CTA_URL   = 'https://tripwire-sayt.vercel.app/';  // tugma havolasi
-    const REVEAL_AT = 1613; // tugma chiqadigan soniya (26:53)
+    const REVEAL_AT = 3192; // tugma chiqadigan soniya (53:12)
     document.getElementById('ctaLink').href = CTA_URL;
 
     let fired = false;
@@ -485,7 +485,7 @@
       });
     };
 
-    // Umumiy holat: progress bar, 26:53 da CTA, oldinga o'tkazishni bloklash
+    // Umumiy holat: progress bar, 53:12 da CTA, oldinga o'tkazishni bloklash
     let maxT = 0, duration = 0;
     // Haqiqiy ko'rilgan vaqt: faqat uzluksiz o'ynalgan soniyalar (sakrash va qayta ko'rish hisobga olinmaydi)
     const seen = new Set();
