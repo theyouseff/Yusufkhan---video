@@ -311,6 +311,8 @@
   .hero{position:relative;z-index:2;padding:70px 0 90px}
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
+  /* telefonda sarlavha kattaroq: chetlar torroq va harflar zichroq (4 qator saqlanadi) */
+  @media(max-width:640px){ .hero h1{margin-left:-10px;margin-right:-10px;letter-spacing:-.022em} }
   @media(max-width:640px){ .wrap{padding:0 20px} .hero{padding:40px 0 70px}
     .q-cta .btn{font-size:11px;letter-spacing:.02em;gap:9px;padding:12px 14px 12px 18px}
     .q-cta .btn .plus{width:22px;height:22px;font-size:14px} }
@@ -413,7 +415,7 @@
     function fit() {
       h1.style.fontSize = '';
       const base = parseFloat(getComputedStyle(h1).fontSize);
-      const avail = h1.parentElement.clientWidth;
+      const avail = h1.clientWidth;
       let widest = 0;
       lines.forEach(l => { widest = Math.max(widest, l.scrollWidth); });
       if (widest > avail) h1.style.fontSize = (base * avail / widest * 0.985).toFixed(2) + 'px';
