@@ -1,0 +1,15 @@
+{
+  "regions": ["fra1"],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/go/:code", "destination": "/api/go?code=:code" }
+  ]
+}
