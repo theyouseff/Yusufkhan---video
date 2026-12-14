@@ -107,6 +107,8 @@
   .hero-text{text-align:center}
   .hero h1{font-size:clamp(1.4rem,4.6vw,2.9rem);font-weight:900;line-height:1.16;margin:24px 0 22px}
   .hero h1 .ln{display:block;white-space:nowrap}
+  .hero h1 .ln.m{display:none}
+  @media(max-width:640px){ .hero h1 .ln.d{display:none} .hero h1 .ln.m{display:block} }
   .hero h1 .b{color:var(--blue)}
   .hero .lead{color:var(--muted);font-size:clamp(13px,3.4vw,22px);max-width:34em;margin:0 auto}
 
@@ -318,11 +320,13 @@
     .q-cta .btn .plus{width:22px;height:22px;font-size:14px} }
 
   /* tepadagi ogohlantirish */
-  .close-note{position:relative;z-index:2;width:fit-content;max-width:calc(100% - 40px);margin:0 auto;
-    padding:12px 30px 14px;border-radius:0 0 20px 20px;background:#fff;color:#d3231f;text-align:center;
-    font:800 17px/1.35 "Manrope",sans-serif;box-shadow:0 14px 34px -12px rgba(0,0,0,.55)}
+  .close-note{position:relative;z-index:2;width:fit-content;max-width:calc(100% - 24px);margin:0 auto;
+    padding:12px 30px 14px;border:1px solid rgba(255,92,78,.55);border-top:0;border-radius:0 0 18px 18px;
+    background:linear-gradient(180deg,rgba(120,24,20,.55),rgba(70,22,24,.78));color:#ff7466;text-align:center;
+    font:800 14px/1.5 "Archivo",sans-serif;letter-spacing:.04em;text-transform:uppercase;
+    box-shadow:0 12px 34px -14px rgba(255,70,55,.6),inset 0 -1px 0 rgba(255,255,255,.06)}
   .close-note + .hero{padding-top:28px}
-  @media(max-width:640px){ .close-note{font-size:14px;padding:9px 20px 11px} .close-note + .hero{padding-top:22px} }
+  @media(max-width:640px){ .close-note{font-size:clamp(10px,2.9vw,13px);padding:9px 16px 11px;letter-spacing:.02em} .close-note + .hero{padding-top:22px} }
 </style>
 </head>
 <body>
@@ -345,7 +349,7 @@
         </span>
       </div>
       <!-- 4U formulasi: Useful (foyda) · Urgent (muddat) · Unique (noyoblik) · Ultra-specific (aniqlik) -->
-      <h1><span class="ln"><span class="b">55 daqiqada</span> FESS operatsiyasidan oldin</span><span class="ln"><span class="b">ko'z hamda miya ichi asoratlari</span> xavfining</span><span class="ln">oldini olish uchun KT'dagi <span class="b">6 ta anatomik</span></span><span class="ln"><span class="b">variantni</span> aniqlashni bilib oling</span></h1>
+      <h1><span class="ln d"><span class="b">55 daqiqada</span> FESS operatsiyasidan oldin</span><span class="ln d"><span class="b">ko'z hamda miya ichi asoratlari</span> xavfining</span><span class="ln d">oldini olish uchun KT'dagi <span class="b">6 ta anatomik</span></span><span class="ln d"><span class="b">variantni</span> aniqlashni bilib oling</span><span class="ln m"><span class="b">55 daqiqada</span> FESS</span><span class="ln m">operatsiyasidan oldin</span><span class="ln m"><span class="b">ko'z hamda miya ichi asoratlari</span></span><span class="ln m">xavfining oldini olish uchun</span><span class="ln m">KT'dagi <span class="b">6 ta anatomik variantni</span></span><span class="ln m">aniqlashni bilib oling</span></h1>
       <p class="lead">Murakkab holatlarda ikkilanib, adashib<br>Yoki KTni tahlil qilishda qiynalsangiz ham</p>
     </div>
 
