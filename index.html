@@ -216,7 +216,7 @@
   .v-hint .lbl small{display:block;font-weight:700;font-size:10.5px;letter-spacing:.14em;color:#f1c657}
   @keyframes hintRing{0%{transform:scale(.5);opacity:.95}65%,100%{transform:scale(1.55);opacity:0}}
   @keyframes hintHand{0%,100%{transform:scale(1)}6%{transform:scale(.82)}14%{transform:scale(1)}22%{transform:scale(.82)}30%{transform:scale(1)}}
-  .video-frame.fs .v-hint,.video-frame:fullscreen .v-hint,.video-frame:-webkit-full-screen .v-hint{display:none}
+  .video-frame.yt.fs .v-hint,.video-frame.yt:fullscreen .v-hint,.video-frame.fs .v-hint,.video-frame:fullscreen .v-hint,.video-frame:-webkit-full-screen .v-hint{display:none}
   @media (prefers-reduced-motion:reduce){
     .v-hint .tap::before,.v-hint .tap::after{display:none}
     .v-hint.show .tap svg{animation:none}
@@ -245,23 +245,22 @@
   .video-frame .v-full svg{width:19px;height:19px}
   @media(max-width:640px){ .video-frame .v-full{width:32px;height:32px;right:9px;bottom:11px} .video-frame .v-full svg{width:17px;height:17px} }
 
-  /* avtomatik (ovozsiz) boshlanish: butun ekran — "ovozni yoqish" tugmasi */
-  .video-frame .v-sound{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;
-    border:0;padding:12px;background:rgba(7,7,7,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  /* avtomatik (ovozsiz) boshlanish: ko'rinmas qatlam + kichik "ikki marta bosing" animatsiyasi */
+  .video-frame .v-sound{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:flex-end;
+    gap:4px;border:0;padding:0 8px 11%;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .video-frame.auto .v-sound{display:flex}
-  .v-sound span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 24px;border-radius:18px;
-    background:rgba(7,7,7,.78);border:2px solid #f1c657;color:#fff;font:800 15px/1.3 "Archivo",sans-serif;
-    letter-spacing:.04em;text-transform:uppercase;text-align:center;animation:soundPulse 1.4s ease-in-out infinite}
-  .v-sound small{font:700 12px/1.2 "Manrope",sans-serif;color:#f1c657;text-transform:none;letter-spacing:0}
-  .v-sound svg{width:40px;height:40px;fill:none;stroke:#f1c657;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  @keyframes soundPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(241,198,87,.55)}50%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(241,198,87,0)}}
-  @media(max-width:640px){ .v-sound span{font-size:12px;padding:11px 16px;gap:6px} .v-sound svg{width:30px;height:30px} .v-sound small{font-size:10.5px} }
-  @media (prefers-reduced-motion:reduce){ .v-sound span{animation:none} }
+  .v-sound .tap{position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
+  .v-sound .tap::before,.v-sound .tap::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid #f1c657;opacity:0;animation:hintRing 1.7s ease-out infinite}
+  .v-sound .tap::after{animation-delay:.32s}
+  .v-sound .tap svg{position:relative;width:30px;height:30px;fill:#fff;filter:drop-shadow(0 2px 8px rgba(0,0,0,.75));animation:hintHand 1.7s ease-in-out infinite}
+  .v-sound .txt{padding:4px 11px;border-radius:999px;background:rgba(7,7,7,.68);color:#fff;font:700 12px/1.3 "Manrope",sans-serif;white-space:nowrap}
+  @media(max-width:640px){ .v-sound{padding-bottom:15%} .v-sound .tap{width:42px;height:42px} .v-sound .tap svg{width:24px;height:24px} .v-sound .txt{font-size:11px} }
   .video-frame.auto:not(.started) iframe{transform:none}
   .video-frame.auto .v-cover,.video-frame.auto .v-placeholder{opacity:0}
   .video-frame.auto .v-play,.video-frame.auto .v-cta,.video-frame.auto .v-full{display:none}
   /* to'liq ekran ko'rsatmasi YouTube rejimida ham chiqadi (bosishga xalaqit bermaydi) */
   .video-frame.yt.started .v-hint{display:flex}
+  .video-frame.yt.fs iframe,.video-frame.yt:fullscreen iframe,.video-frame.yt:-webkit-full-screen iframe{inset:0;width:100%;height:100%;transform:none}
   .v-hint .only-touch{display:none}
   @media (hover:none){
     .v-hint .only-mouse{display:none}
@@ -401,10 +400,7 @@
         <div class="v-guard title"></div>
         <div class="v-guard logo"></div>
         <div class="v-tap" id="vTap"></div>
-        <button class="v-sound" id="vSound" type="button"><span>
-          <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-          Ovozni yoqish uchun bosing<small>video boshidan boshlanadi</small>
-        </span></button>
+        <button class="v-sound" id="vSound" type="button"><span class="tap"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.37.37.88.58 1.41.58h6.67c.98 0 1.81-.7 1.97-1.67l.76-4.54c.03-.08.04-.16.04-.23 0-.67-.37-1.25-.9-1.55z"/></svg></span><span class="txt">Ekranga ikki marta bosing</span></button>
         <div class="v-hint" id="vHint" aria-hidden="true">
           <div class="tap"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.37.37.88.58 1.41.58h6.67c.98 0 1.81-.7 1.97-1.67l.76-4.54c.03-.08.04-.16.04-.23 0-.67-.37-1.25-.9-1.55z"/></svg></div>
           <div class="lbl"><span class="only-mouse">Ikki marta bosing</span><span class="only-touch">⤢ belgisini bosing</span><small>to'liq ekran</small></div>
@@ -558,6 +554,7 @@
     let tStarted = false;
     setTimeout(() => { if (!frame.classList.contains('started')) frame.classList.add('nudge'); }, 5000);   // 5 soniyada Play bosilmasa tugma e'tiborni tortadi
     let hintArm = null;   // ikki marta bosish ko'rsatmasi (pastda belgilanadi)
+    let hintDone = false;
     const onPlay  = () => {
       frame.classList.add('playing', 'started');
       setTimeout(() => frame.classList.add('shown'), 8000);   // zaxira: 8 soniyada baribir muqovani olib tashlaymiz
@@ -651,9 +648,18 @@
             }
           }
         });
-        // "Ovozni yoqish": boshidan, ovoz bilan — shu paytdan statistika hisoblanadi
-        document.getElementById('vSound').addEventListener('click', () => {
+        // Ikki marta bosish: video boshidan ovoz bilan ketadi va kattalashadi — statistika shu paytdan hisoblanadi
+        let lastTap = 0;
+        document.getElementById('vSound').addEventListener('click', e => {
+          const now = Date.now();
+          if (e.detail !== 0 && now - lastTap > 500) { lastTap = now; return; }   // detail 0 — klaviatura
           auto = 'off';
+          // to'liq ekran (iPhone brauzeri bunga ruxsat bermaydi — u yerda YouTube'ning o'z belgisi ko'rsatiladi)
+          if (frame.requestFullscreen || frame.webkitRequestFullscreen) {
+            hintDone = true;
+            enterFS();
+            try { screen.orientation.lock('landscape').catch(() => {}); } catch (err) {}
+          }
           frame.classList.remove('auto');
           p.unMute(); p.setVolume(100); p.seekTo(0, true); p.playVideo();
           prevT = null;
@@ -781,7 +787,7 @@
     // Bir marta bosish: pauza / davom. Ikki marta bosish: to'liq ekranga o'tish (yoki undan chiqish).
     const tapEl = document.getElementById('vTap');
     const hintEl = document.getElementById('vHint');
-    let tapTimer = null, hintDone = false, hintTimer = null;
+    let tapTimer = null, hintTimer = null;
     const hideHint = () => { hintDone = true; if (hintEl) hintEl.classList.remove('show'); };
     hintArm = () => {
       if (hintDone || hintTimer || !hintEl) return;
