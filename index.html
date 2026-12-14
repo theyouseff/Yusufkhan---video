@@ -317,6 +317,12 @@
     .q-cta .btn{font-size:11px;letter-spacing:.02em;gap:9px;padding:12px 14px 12px 18px}
     .q-cta .btn .plus{width:22px;height:22px;font-size:14px} }
 
+  /* tepadagi ogohlantirish */
+  .close-note{position:relative;z-index:2;width:fit-content;max-width:calc(100% - 40px);margin:0 auto;
+    padding:12px 30px 14px;border-radius:0 0 20px 20px;background:#fff;color:#d3231f;text-align:center;
+    font:800 17px/1.35 "Manrope",sans-serif;box-shadow:0 14px 34px -12px rgba(0,0,0,.55)}
+  .close-note + .hero{padding-top:28px}
+  @media(max-width:640px){ .close-note{font-size:14px;padding:9px 20px 11px} .close-note + .hero{padding-top:22px} }
 </style>
 </head>
 <body>
@@ -324,6 +330,8 @@
 <div class="bg-field" aria-hidden="true"></div>
 
 <a id="top"></a>
+
+<div class="close-note">Agar sahifani yopsangiz —<br>videoni qayta ko‘ra olmasligingiz mumkin!</div>
 
 <!-- HERO -->
 <section class="hero">
