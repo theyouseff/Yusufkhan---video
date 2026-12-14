@@ -74,6 +74,14 @@
   }
   .wb-txt b{color:#fff;font-weight:800}
   @media(min-width:721px){ .wb-txt{letter-spacing:.11em} }
+  .wb-br{display:none}
+  @media(max-width:640px){
+    .warnbar{padding:8px 20px;border-radius:24px}
+    .wb-br{display:inline}
+    .wb-txt{font-size:clamp(11px,3.5vw,15px);line-height:1.45;letter-spacing:.05em;text-align:center}
+    .wb-ico{width:26px;height:26px}
+    .wb-div{height:30px}
+  }
   @keyframes warnpulse{
     0%,100%{border-color:rgba(232,179,80,.55);box-shadow:0 0 34px -8px rgba(232,179,80,.4), inset 0 0 26px -8px rgba(232,179,80,.38)}
     50%{border-color:rgba(232,179,80,1);box-shadow:0 0 56px -4px rgba(232,179,80,.65), inset 0 0 28px -6px rgba(232,179,80,.5)}
@@ -361,7 +369,7 @@
         <span class="wb-inner">
           <span class="wb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
           <span class="wb-div"></span>
-          <span class="wb-txt"><b>LOR shifokorlari uchun bemor KT amaliy tahlili</b></span>
+          <span class="wb-txt"><b>LOR shifokorlari uchun <br class="wb-br">bemor KT amaliy tahlili</b></span>
         </span>
       </div>
       <!-- 4U formulasi: Useful (foyda) · Urgent (muddat) · Unique (noyoblik) · Ultra-specific (aniqlik) -->
