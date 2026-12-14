@@ -628,8 +628,8 @@
               let tries = 0;
               const check = () => {
                 if (auto !== 'trying') return;
-                if (p.getPlayerState() === YT.PlayerState.BUFFERING && ++tries < 5) { setTimeout(check, 2000); return; }
-                auto = 'off'; p.unMute();          // brauzer ruxsat bermadi — muqova va Play tugmasi qoladi
+                if (++tries < 6) { p.playVideo(); setTimeout(check, 2000); return; }   // sekin internet: ~13 soniyagacha urinamiz
+                auto = 'off'; p.stopVideo(); p.unMute();          // brauzer ruxsat bermadi — muqova va Play tugmasi qoladi
               };
               setTimeout(check, 3000);
             },
