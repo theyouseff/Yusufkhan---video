@@ -180,6 +180,13 @@
   .video-frame.yt.started .v-full,
   .video-frame.yt.started .v-play,
   .video-frame.yt.started .v-hint{display:none}
+  /* faqat telefonda: ovoz yoqilgach, YouTube'ning kattalashtirish belgisiga ishora */
+  @media (hover:none){
+    .video-frame.yt.started .v-hint{display:flex;left:auto;top:auto;right:38px;bottom:calc(42% - 26px);transform:none;align-items:center;flex-direction:row-reverse;gap:0}
+    .video-frame.yt .v-hint .tap{width:52px;height:52px}
+    .video-frame.yt .v-hint .tap::before,.video-frame.yt .v-hint .tap::after{inset:6px}
+    .video-frame.yt .v-hint .tap svg{width:32px;height:32px;rotate:90deg}
+  }
   /* video sarlavhasi va YouTube logotipi bosilib, YouTube'ga o'tib ketmasin */
   .video-frame.yt.started .v-guard.title{display:block;top:0;left:0;right:auto;width:60%;height:56px}
   .video-frame .v-guard.title,.video-frame .v-guard.logo{display:none}
@@ -403,7 +410,7 @@
         <button class="v-sound" id="vSound" type="button"><span class="tap"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.37.37.88.58 1.41.58h6.67c.98 0 1.81-.7 1.97-1.67l.76-4.54c.03-.08.04-.16.04-.23 0-.67-.37-1.25-.9-1.55z"/></svg></span><span class="txt">Ekranga bosing</span></button>
         <div class="v-hint" id="vHint" aria-hidden="true">
           <div class="tap"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.37.37.88.58 1.41.58h6.67c.98 0 1.81-.7 1.97-1.67l.76-4.54c.03-.08.04-.16.04-.23 0-.67-.37-1.25-.9-1.55z"/></svg></div>
-          <div class="lbl"><span class="only-mouse">Ikki marta bosing</span><span class="only-touch">⤢ belgisini bosing</span><small>to'liq ekran</small></div>
+          <div class="lbl">⤢ belgisini bosing<small>to'liq ekran</small></div>
         </div>
         <div class="v-bar" id="vBar"><div class="v-bar-fill" id="vFill"></div></div>
       </div>
@@ -786,7 +793,7 @@
       hintTimer = setTimeout(() => {
         if (hintDone) return;
         hintEl.classList.add('show');
-        setTimeout(hideHint, 5600);
+        setTimeout(hideHint, 9000);
       }, 1500);
     };
     const togglePlay = () => {
