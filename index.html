@@ -6,9 +6,6 @@
 <title>LOR mutaxassisi — Burun, quloq va tomoq davolash</title>
 <meta name="description" content="55 daqiqada FESS operatsiyasidan oldin ko'z hamda miya ichi asoratlari xavfining oldini olish uchun KT'dagi 6 ta anatomik variantni aniqlashni bilib oling." />
 
-<link rel="preconnect" href="https://kinescope.io" crossorigin />
-<link rel="preconnect" href="https://player.kinescope.io" crossorigin />
-<link rel="dns-prefetch" href="https://kinescope.io" />
 <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
 <link rel="preconnect" href="https://www.youtube.com" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -533,7 +530,7 @@
     const YOUTUBE_URL = 'https://youtu.be/MT0lN2b878k';   // YouTube video (bo'sh qoldirilsa Kinescope/mp4 ishlatiladi)
     const YT_ID = (YOUTUBE_URL.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1] || '';
     const CTA_URL   = 'https://xavfsizfess.vercel.app/';  // tugma havolasi
-    const REVEAL_AT = 3192; // tugma chiqadigan soniya (53:12)
+    const REVEAL_AT = 5; // tugma chiqadigan soniya: video ovoz bilan boshlangandan 5 soniya o‘tgach
     document.getElementById('ctaLink').href = CTA_URL;
 
     let fired = false;
