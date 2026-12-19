@@ -76,7 +76,7 @@
   <div class="kpis" id="kpis"></div>
 
   <section class="card"><h2>Video voronkasi (odamlar soni)</h2><div id="funnel"></div>
-    <p class="muted small">25–100% — video haqiqatan ko‘rilgan qismi (o‘tkazib yuborilgani sanalmaydi; 95% dan boshlab “oxirigacha”). “Tugmani ko‘rdi” — ovoz bilan boshlab, videoni kamida 25 soniya ko‘rganlar (tugma shundan keyin chiqadi). O‘ngdagi foiz — saytga kirganlarga nisbatan.</p>
+    <p class="muted small">25–100% — video haqiqatan ko‘rilgan qismi (o‘tkazib yuborilgani sanalmaydi; 95% dan boshlab “oxirigacha”). “Tugmani ko‘rdi (25 soniyada)” — tugma chiqqan, ya’ni ekranga bosib videoni 25 soniya ko‘rganlar. O‘ngdagi foiz — saytga kirganlarga nisbatan.</p>
   </section>
 
   <section class="card"><h2>Kunlar bo‘yicha</h2>
@@ -152,7 +152,7 @@ function table(el, head, rows) {
     ? `<table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`
     : '<p class="muted">Hali ma’lumot yo‘q.</p>';
 }
-const HEAD = ['Kirdi', 'Ekranga bosdi', '25%', '50%', '75%', '100%', 'Tugmani ko‘rdi', 'Bosdi', 'Konversiya', 'O‘rtacha ko‘rish'];
+const HEAD = ['Kirdi', 'Ekranga bosdi', '25%', '50%', '75%', '100%', 'Tugmani ko‘rdi (25 soniyada)', 'Bosdi', 'Konversiya', 'O‘rtacha ko‘rish'];
 const cells = s => [s.visitors, s.play, s.p25, s.p50, s.p75, s.p100, s.reached, s.clicked, pct(s.clicked, s.visitors), time(s.avgWatch)];
 
 // Chiziqli grafik: bitta o'q, ustiga olib borilganda qiymatlar
@@ -201,11 +201,11 @@ function render() {
     ['O‘rtacha ko‘rish', time(t.avgWatch), 'ekranga bosganlar bo‘yicha'],
     ['Median ko‘rish', time(t.medianWatch), 'yarmi shundan ko‘p ko‘rgan'],
     ['Oxirigacha ko‘rdi', t.p100, `ekranga bosganlarning ${pct(t.p100, t.play)}`],
-    ['Tugmani ko‘rdi', t.reached, `ekranga bosganlarning ${pct(t.reached, t.play)}`],
+    ['Tugmani ko‘rdi (25 soniyada)', t.reached, `ekranga bosganlarning ${pct(t.reached, t.play)}`],
   ].map(([n, v, s, hi]) => `<div class="kpi${hi ? ' hi' : ''}"><span class="muted">${n}</span><b>${v}</b><span class="muted small">${s}</span></div>`).join('');
 
   $('funnel').innerHTML = [['Saytga kirdi', t.visitors], ['Ekranga bosdi', t.play], ['25% ko‘rdi', t.p25], ['50% ko‘rdi', t.p50],
-    ['75% ko‘rdi', t.p75], ['Oxirigacha ko‘rdi', t.p100], ['Tugmani ko‘rdi', t.reached], ['Tugmani bosdi', t.clicked]]
+    ['75% ko‘rdi', t.p75], ['Oxirigacha ko‘rdi', t.p100], ['Tugmani ko‘rdi (25 soniyada)', t.reached], ['Tugmani bosdi', t.clicked]]
     .map(([n, v]) => `<div class="frow"><span>${n}</span><div class="track"><div class="fill" style="width:${t.visitors ? v / t.visitors * 100 : 0}%"></div></div><div class="val">${v}<span>${pct(v, t.visitors)}</span></div></div>`).join('');
 
   lines('chart', d.chart, [{ key: 'visitors', name: 'Kirdi', color: '--s1' }, { key: 'play', name: 'Ekranga bosdi', color: '--s2' }, { key: 'clicked', name: 'Tugmani bosdi', color: '--s3' }], p => p.label);
